@@ -11,4 +11,4 @@
 6) deployment
 
 ---
-**What is ideal data? and how to preprocess dataset to make good dataset?**
+_What is ideal data? and how to preprocess dataset to make good dataset?_
