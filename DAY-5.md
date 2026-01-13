@@ -1,5 +1,3 @@
-# DAY 5
-
 ## Questions
 
 ### 1. Process of collecting raw IMU data
