@@ -65,3 +65,100 @@ This approach can be extended to applications such as gesture recognition, activ
 <img width="500" height="500" alt="confusion_Centroid" src="https://github.com/user-attachments/assets/01713bda-0cab-4e61-a0d3-4fa76a0524c9" />
 <img width="600" height="600" alt="pca" src="https://github.com/user-attachments/assets/4602091b-2e2f-441e-9316-d7b34363828e" />
 
+# Description
+## 📊 5-Action Classification Results
+
+This section explains the classification results obtained from the **Centroid** and **k-Nearest Neighbors (kNN)** models using raw IMU sensor data collected with M5Stack.
+
+---
+
+### 1️⃣ Accuracy Comparison
+
+The accuracy bar chart compares two baseline classifiers:
+
+* **Centroid classifier**
+* **kNN (k = 5)**
+
+**Observations**
+
+* The **Centroid classifier** achieves high accuracy (≈94%), indicating that each action has a relatively stable average sensor pattern.
+* The **kNN classifier** performs even better (≈99%), suggesting that local neighborhood information captures subtle motion variations more effectively than a single class mean.
+
+**Interpretation**
+
+* The significant improvement from Centroid to kNN implies that the motion data is **locally well-clustered but not perfectly linearly separable**.
+* kNN benefits from preserving fine-grained temporal variations in the IMU signals.
+
+---
+
+### 2️⃣ Confusion Matrix (Centroid)
+
+The confusion matrix visualizes how the **Centroid classifier** predicts each action.
+
+**Key Findings**
+
+* **`updown`** is classified extremely well, with the majority of samples correctly predicted.
+* **`stopped`** is perfectly classified, indicating that static sensor patterns are clearly distinct from motion-based actions.
+* Confusions mainly occur between:
+
+  * `backforth`
+  * `horizontalroll`
+  * `verticalroll`
+
+These actions involve rotational or oscillatory movements, which produce **similar IMU signatures when averaged**, explaining why a centroid-based method struggles to separate them.
+
+**Conclusion**
+
+* Mean-based representations are sufficient for:
+
+  * static actions (`stopped`)
+  * simple repetitive motions (`updown`)
+* They are less effective for **directionally similar or rotational motions**.
+
+---
+
+### 3️⃣ PCA 2D Visualization (All Samples)
+
+The PCA plot projects all samples into a 2D space using the first two principal components.
+
+**Observations**
+
+* One compact and clearly separated cluster corresponds to the **`stopped`** class.
+* Other actions form overlapping but structured regions, indicating:
+
+  * shared motion characteristics
+  * partial separability in higher dimensions
+* The overlap explains why simpler models (e.g., Centroid) produce confusion among rolling and oscillatory actions.
+
+**Interpretation**
+
+* Although PCA is a linear projection, it reveals that:
+
+  * the dataset has **strong underlying structure**
+  * higher-dimensional relationships are important for accurate classification
+
+---
+
+### 4️⃣ Overall Takeaway
+
+* The dataset is **well-suited for motion classification**.
+* Simple baselines already achieve high accuracy.
+* **kNN significantly outperforms Centroid**, confirming that local signal patterns matter.
+* For more complex actions, models that capture **nonlinear decision boundaries** (e.g., MLP, CNN, or window-based features) are expected to perform even better.
+
+---
+
+### 5️⃣ Recommended Next Steps
+
+* Introduce **window-based feature extraction** (mean, RMS, variance per time window).
+* Evaluate **MLP or lightweight neural networks**.
+* Test robustness across different users or sensor placements.
+
+---
+
+If you want, I can also:
+
+* rewrite this into a **short “Results” section for a report/paper**, or
+* add a **Methods → Experimental Setup** paragraph that matches this analysis.
+
+
