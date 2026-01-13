@@ -59,3 +59,9 @@ The results demonstrate that IMU-based motion classification using M5Stack is ef
 This project shows that M5Stack and IMU sensors can be effectively used to collect motion data and classify different types of movements. By combining sensor data processing with machine learning classification techniques, the system can accurately recognize motion patterns in real time or offline analysis.
 
 This approach can be extended to applications such as gesture recognition, activity monitoring, and human–machine interaction!
+
+
+<img width="640" height="480" alt="accuracy" src="https://github.com/user-attachments/assets/82984ec6-4cfe-4413-88c7-2b2be58ca6d5" />
+<img width="500" height="500" alt="confusion_Centroid" src="https://github.com/user-attachments/assets/01713bda-0cab-4e61-a0d3-4fa76a0524c9" />
+<img width="600" height="600" alt="pca" src="https://github.com/user-attachments/assets/4602091b-2e2f-441e-9316-d7b34363828e" />
+
