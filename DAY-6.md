@@ -1,5 +1,3 @@
-# DAY 6
-
 ## Class Notes🗒️ 
 
 ### Classification - Pipeline
