@@ -146,19 +146,5 @@ The PCA plot projects all samples into a 2D space using the first two principal 
 * **kNN significantly outperforms Centroid**, confirming that local signal patterns matter.
 * For more complex actions, models that capture **nonlinear decision boundaries** (e.g., MLP, CNN, or window-based features) are expected to perform even better.
 
----
-
-### 5️⃣ Recommended Next Steps
-
-* Introduce **window-based feature extraction** (mean, RMS, variance per time window).
-* Evaluate **MLP or lightweight neural networks**.
-* Test robustness across different users or sensor placements.
-
----
-
-If you want, I can also:
-
-* rewrite this into a **short “Results” section for a report/paper**, or
-* add a **Methods → Experimental Setup** paragraph that matches this analysis.
 
 
